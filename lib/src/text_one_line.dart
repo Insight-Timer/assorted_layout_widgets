@@ -34,28 +34,40 @@ class TextOneLine extends Text {
     TextWidthBasis textWidthBasis = TextWidthBasis.parent,
     TextHeightBehavior? textHeightBehavior,
   }) : super(
-          data,
-          key: key,
-          style: style,
-          strutStyle: strutStyle,
-          textAlign: textAlign,
-          textDirection: textDirection,
-          locale: locale,
-          softWrap: false,
-          overflow: overflow,
-          //
-          // ignore: deprecated_member_use
-          textScaleFactor: textScaleFactor,
-          //
-          textScaler: textScaler,
-          maxLines: 1,
-          semanticsLabel: semanticsLabel,
-          textWidthBasis: textWidthBasis,
-          textHeightBehavior: textHeightBehavior,
-        );
+         data,
+         key: key,
+         style: style,
+         strutStyle: strutStyle,
+         textAlign: textAlign,
+         textDirection: textDirection,
+         locale: locale,
+         softWrap: false,
+         overflow: overflow,
+         //
+         // ignore: deprecated_member_use
+         textScaleFactor: textScaleFactor,
+         //
+         textScaler: textScaler,
+         maxLines: 1,
+         semanticsLabel: semanticsLabel,
+         textWidthBasis: textWidthBasis,
+         textHeightBehavior: textHeightBehavior,
+       );
 
   @override
-  String? get data => super.data == null ? null : Characters(super.data!).toList().join("\u{200B}");
+  String? get data => super.data == null
+      ? null
+      : Characters(super.data!).toList().join("\u{200B}");
+
+  /// Override the semantics label so accessibility services (VoiceOver/TalkBack)
+  /// read the original, unmodified text.
+  ///
+  /// The [data] getter inserts zero-width characters to improve visual ellipsis
+  /// behavior. However, those characters would break screen reader output if used
+  /// for semantics. Returning [super.data] ensures assistive technologies receive
+  /// the clean, human-readable string.
+  @override
+  String? get semanticsLabel => super.data;
 
   // Note: Since Flutter adds letterSpacing between the zero-width chars we're using, there are
   // now two spacings where there should be only one. To fix this, we half the given spacing.
