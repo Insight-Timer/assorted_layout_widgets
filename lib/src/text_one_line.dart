@@ -67,7 +67,7 @@ class TextOneLine extends Text {
   /// for semantics. Returning [super.data] ensures assistive technologies receive
   /// the clean, human-readable string.
   @override
-  String? get semanticsLabel => super.data;
+  String? get semanticsLabel => super.semanticsLabel ?? super.data;
 
   // Note: Since Flutter adds letterSpacing between the zero-width chars we're using, there are
   // now two spacings where there should be only one. To fix this, we half the given spacing.
